@@ -64,6 +64,7 @@ const Projects = () => {
           const isInternship = project.type === "internship";
           const isCertification =
             project.type === "certification" || project.type === "sertifikasi";
+          const isPublication = project.type === "publication";
 
           let borderClasses = "border-gray-700 hover:border-green-400";
           let hoverBorderColor = "#10b981"; // Emerald-500 default
@@ -77,6 +78,10 @@ const Projects = () => {
             borderClasses = "border-yellow-900/40 hover:border-yellow-500";
             hoverBorderColor = "#eab308"; // Yellow-500
             hoverShadow = "0 8px 30px rgba(234, 179, 8, 0.2)";
+          } else if (isPublication) {
+            borderClasses = "border-cyan-900/40 hover:border-cyan-400";
+            hoverBorderColor = "#22d3ee"; // Cyan-400
+            hoverShadow = "0 8px 30px rgba(34, 211, 238, 0.2)";
           }
 
           return (
@@ -207,7 +212,9 @@ const Projects = () => {
                         ? "text-red-300 bg-red-900/30 border border-red-500/20"
                         : isCertification
                           ? "text-yellow-300 bg-yellow-900/30 border border-yellow-500/20"
-                          : "text-emerald-300 bg-emerald-900/30 border border-emerald-500/20"
+                          : isPublication
+                            ? "text-cyan-300 bg-cyan-900/30 border border-cyan-500/20"
+                            : "text-emerald-300 bg-emerald-900/30 border border-emerald-500/20"
                     }`}
                   >
                     "{project.type}"
